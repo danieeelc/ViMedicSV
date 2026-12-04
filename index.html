@@ -196,6 +196,30 @@ dialog#qd{width:min(460px,calc(100% - 24px))}
 .quote-fields input{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
 .quote-fields input:focus{outline:3px solid #F4D03F;outline-offset:1px}
 @media (max-width:860px){dialog#qd{margin:auto auto 0;width:100%;max-width:none}}
+/* Franja de marcas */
+.brands{padding:28px 0 32px;border-bottom:1px solid var(--line)}
+.brands .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brands h2{margin:0;font-size:.8rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.bm{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.bt{display:flex;justify-content:center;flex-wrap:wrap}
+.bt.go{flex-wrap:nowrap;justify-content:flex-start;width:max-content;animation:bm 35s linear infinite}
+.bt.go.paused,.bm:hover .bt.go,.bm:focus-within .bt.go{animation-play-state:paused}
+.bg{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.bg li{flex:none;display:flex;align-items:center;justify-content:center;margin:0 12px;padding:12px 26px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.bg img{display:block;height:40px;width:auto;max-width:140px;object-fit:contain;filter:grayscale(1) contrast(1.15);transition:filter .25s}
+.bg li:hover img{filter:none}
+@keyframes bm{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+.bt.go{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+.bt .bg[aria-hidden="true"],#bp{display:none!important}
+.bm{-webkit-mask-image:none;mask-image:none}}
+/* Íconos de beneficios: el trazo en color de acento, fondo original (var(--tint)) */
+.ben li:nth-child(1) svg{color:#0072B6}
+.ben li:nth-child(2) svg{color:#72B600}
+.ben li:nth-child(3) svg{color:#00A3E0}
+.ben li:nth-child(4) svg{color:#F4D03F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ben li:nth-child(1) svg{color:#4DC3F0}}
+:root[data-theme="dark"] .ben li:nth-child(1) svg{color:#4DC3F0}
 </style>
 </head>
 <body>
@@ -227,7 +251,18 @@ dialog#qd{width:min(460px,calc(100% - 24px))}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><div><b>Atención personalizada</b><span>Le asesoramos directamente por WhatsApp.</span></div></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 13l2.5 2.5L16 11"/></svg><div><b>Cotización sin compromiso</b><span>Arme su lista y reciba el precio antes de decidir.</span></div></li>
 </ul></div></section>
-
+<section class="brands" aria-labelledby="bt-h">
+<div class="wrap"><h2 id="bt-h">Marcas que distribuimos</h2><button class="lnk" id="bp" type="button" hidden>Pausar</button></div>
+<div class="bm"><div class="bt" id="bt">
+<ul class="bg">
+<li><img src="img/3M.webp" alt="3M" loading="lazy"></li>
+<li><img src="img/DELMED.png" alt="Delmed" loading="lazy"></li>
+<li><img src="img/kinmed.png" alt="Kinmed" loading="lazy"></li>
+<li><img src="img/sensimedical.webp" alt="Sensimedical" loading="lazy"></li>
+<li><img src="img/vital-sutures.webp" alt="Vital Sutures" loading="lazy"></li>
+</ul>
+</div></div>
+</section>
 <main class="cat" id="catalogo"><div class="wrap">
 <h2>Catálogo de productos</h2>
 <p class="lead">Busque productos por nombre, elija su especialidad para ver lo recomendado y envíe todo junto como una sola cotización.</p>
@@ -398,5 +433,16 @@ try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.
 apply();render();
 })();
 </script>
-</body>
+<script>
+window.addEventListener('load',()=>{
+ const t=document.getElementById('bt'),b=document.getElementById('bp');if(!t)return;
+ const g=t.firstElementChild,w=t.parentElement.clientWidth,half=[g];
+ const dup=e=>{const c=e.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);return c};
+ while(half.reduce((s,e)=>s+e.offsetWidth,0)<w)half.push(dup(g));
+ half.slice().forEach(dup);           // segunda mitad idéntica para el bucle sin saltos
+ t.classList.add('go');b.hidden=false;
+ b.addEventListener('click',()=>{const p=t.classList.toggle('paused');b.textContent=p?'Reanudar':'Pausar'});
+});
+</script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fe704cf094c344729a120cecfcb57cad"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>
