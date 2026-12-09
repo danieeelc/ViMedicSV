@@ -1,7 +1,5 @@
 document.documentElement.classList.add('js');
 
-document.documentElement.classList.add('js')
-
 (()=>{
 const $=id=>document.getElementById(id),WA='https://wa.me/50371652494';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
