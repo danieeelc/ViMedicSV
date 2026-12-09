@@ -171,3 +171,54 @@ dialog#qd{width:min(460px,calc(100% - 24px))}
 .ben li:nth-child(4) svg{color:#F4D03F}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ben li:nth-child(1) svg{color:#4DC3F0}}
 :root[data-theme="dark"] .ben li:nth-child(1) svg{color:#4DC3F0}
+/* ViMedic — ajustes visuales. Cargar DESPUÉS de styles.css */
+
+/* ---------- Más ancho: contenedor, hero y marcas ---------- */
+.wrap{max-width:1360px;padding:0 clamp(20px,4vw,48px)}
+h1{font-size:clamp(2.1rem,4.8vw,4rem);max-width:18ch}
+.hero p{font-size:1.2rem;max-width:52ch}
+@media (min-width:861px){
+.hero .wrap{grid-template-columns:1.1fr .9fr;gap:56px;padding-top:88px;padding-bottom:88px}
+.caps{width:min(100%,520px)}}
+.brands{padding:40px 0 44px}
+.bg li{margin:0 16px;padding:18px 40px;min-width:210px;border-radius:16px;box-shadow:0 1px 2px rgba(10,34,51,.06)}
+.bg img{height:52px;max-width:190px}
+
+/* ---------- Catálogo: panel de filtros sin barra deslizante ---------- */
+@media (min-width:861px){
+.lay{grid-template-columns:300px minmax(0,1fr);gap:40px}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px)}}
+@media (min-width:861px) and (max-height:760px){aside{position:static}}
+aside{max-height:none;overflow:visible;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.srch{padding-left:46px;box-shadow:0 1px 2px rgba(10,34,51,.06);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A8FA0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center/20px}
+.fl{flex-direction:row;flex-wrap:wrap;gap:8px;overflow:visible;padding-bottom:0}
+.fl button{flex:none;min-height:40px;gap:8px;padding:0 14px;border:1px solid var(--line);background:var(--card);font-size:.9rem;white-space:normal;text-align:left;transition:border-color .15s,background .15s}
+.fl button:hover{border-color:var(--pri);background:var(--tint)}
+.fl button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+
+/* ---------- Información: tarjetas con ícono ---------- */
+.ig{gap:18px}
+.ig div{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;padding:22px;border-radius:18px}
+.ig svg{grid-row:span 2;width:48px;height:48px;padding:11px;border-radius:14px;background:var(--tint);color:var(--link)}
+.ig div:nth-child(1) svg{color:#0072B6}
+.ig div:nth-child(2) svg{color:#72B600}
+.ig div:nth-child(3) svg{color:#00A3E0}
+.ig div:nth-child(4) svg{color:#D4A800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ig div:nth-child(1) svg{color:#4DC3F0}}
+:root[data-theme="dark"] .ig div:nth-child(1) svg{color:#4DC3F0}
+
+/* ---------- Pie de página ---------- */
+footer{background:var(--tint);border-top:1px solid var(--line);padding:64px 0 112px;color:var(--mute)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1.3fr;gap:48px 64px}
+.fb .logo.big{width:210px}
+.fb p{margin:16px 0 20px;max-width:42ch}
+.fc h3{margin:0 0 16px;font-size:.78rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.fc ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fc a{color:var(--ink);text-decoration:none}
+.fc a:hover{color:var(--link);text-decoration:underline}
+.fi li{display:flex;gap:12px;align-items:flex-start}
+.fi svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--link)}
+.fbar{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;font-size:.85rem}
+.fbar a{color:var(--link);font-weight:600;text-decoration:none}
+@media (max-width:860px){.fg{grid-template-columns:1fr 1fr;gap:36px}.fb{grid-column:1/-1}}
+@media (max-width:560px){.fg{grid-template-columns:1fr}}
